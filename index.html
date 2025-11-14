@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Audit Technique - Solution Gestion Main d'Œuvre BTP Djibouti</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔧</text></svg>">
+    <style>
+        /* RESET ET BASE */
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { 
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+            line-height: 1.6; 
+            color: #333; 
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 20px;
+            min-height: 100vh;
+        }
+        
+        /* CONTAINER PRINCIPAL */
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: white;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+        
+        /* EN-TÊTE */
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding-bottom: 20px;
+            border-bottom: 3px solid #E67E22;
+            position: relative;
+        }
+        
+        .header h1 {
+            color: #2C3E50;
+            font-size: 2.2em;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+        }
+        
+        .tech-icon {
+            font-size: 1.8em;
+            animation: rotate 4s linear infinite;
+        }
+        
+        @keyframes rotate {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        .header .subtitle {
+            color: #7F8C8D;
+            font-size: 1.1em;
+        }
+        
+        /* SECTIONS */
+        .section {
+            margin-bottom: 35px;
+            padding: 25px;
+            border: 2px solid #E9ECEF;
+            border-radius: 10px;
+            background: #F8F9FA;
+            transition: all 0.3s ease;
+        }
+        
+        .section:hover {
+            border-color: #E67E22;
+            box-shadow: 0 5px 15px rgba(230, 126, 34, 0.1);
+        }
+        
+        .section-title {
+            color: #E67E22;
+            font-size: 1.3em;
+            font-weight: bold;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        /* QUESTIONS */
+        .question {
+            margin-bottom: 20px;
+            padding: 15px;
+            background: white;
+            border-radius: 8px;
+            border-left: 4px solid #3498DB;
+        }
+        
+        .question label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: #2C3E50;
+        }
+        
+        /* CHAMPS DE FORMULAIRE */
+        input[type="text"],
+        input[type="email"],
+        input[type="tel"],
+        input[type="number"],
+        select,
+        textarea {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #BDC3C7;
+            border-radius: 6px;
+            font-size: 14px;
+            transition: border-color 0.3s ease;
+        }
+        
+        input:focus,
+        select:focus,
+        textarea:focus {
+            outline: none;
+            border-color: #3498DB;
+            box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.1);
+        }
+        
+        /* GROUPES DE CHECKBOX */
+        .checkbox-group {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 10px;
+            margin-top: 10px;
+        }
+        
+        .checkbox-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px;
+            background: #ECF0F1;
+            border-radius: 5px;
+        }
+        
+        .checkbox-item input[type="checkbox"] {
+            width: auto;
+            transform: scale(1.2);
+        }
+        
+        /* BOUTON ENVOYER */
+        .btn-submit {
+            background: linear-gradient(135deg, #E67E22, #D35400);
+            color: white;
+            padding: 16px 40px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 18px;
+            font-weight: bold;
+            display: block;
+            margin: 40px auto 0;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(230, 126, 34, 0.3);
+        }
+        
+        .btn-submit:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(230, 126, 34, 0.4);
+        }
+        
+        .btn-submit:active {
+            transform: translateY(0);
+        }
+        
+        /* BANNIÈRE TECHNIQUE */
+        .tech-banner {
+            background: linear-gradient(135deg, #2C3E50, #34495E);
+            color: white;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+            text-align: center;
+            border-left: 5px solid #E67E22;
+        }
+        
+        .tech-banner-content {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+        
+        .banner-icon {
+            font-size: 2em;
+        }
+        
+        .banner-text {
+            font-size: 1.1em;
+            font-weight: 500;
+        }
+        
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+            .container {
+                padding: 20px;
+            }
+            
+            .header h1 {
+                font-size: 1.8em;
+                flex-direction: column;
+                gap: 10px;
+            }
+            
+            .checkbox-group {
+                grid-template-columns: 1fr;
+            }
+            
+            .section {
+                padding: 15px;
+            }
+            
+            .tech-banner-content {
+                flex-direction: column;
+                gap: 10px;
+            }
+        }
+        
+        /* ICÔNES POUR LES SECTIONS */
+        .section-title::before {
+            font-size: 1.2em;
+        }
+        
+        /* LOADING ANIMATION */
+        .loading-dots {
+            display: inline-flex;
+            gap: 5px;
+        }
+        
+        .loading-dots span {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #E67E22;
+            animation: bounce 1.4s infinite ease-in-out;
+        }
+        
+        .loading-dots span:nth-child(1) { animation-delay: -0.32s; }
+        .loading-dots span:nth-child(2) { animation-delay: -0.16s; }
+        
+        @keyframes bounce {
+            0%, 80%, 100% { transform: scale(0); }
+            40% { transform: scale(1); }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- BANNIÈRE TECHNIQUE -->
+        <div class="tech-banner">
+            <div class="tech-banner-content">
+                <div class="banner-icon">⚙️</div>
+                <div class="banner-text">
+                    <strong>Audit Technique Professionnel</strong> - Solution optimisée pour Djibouti
+                </div>
+                <div class="loading-dots">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="header">
+            <h1>
+                <span class="tech-icon">🔧</span>
+                Audit Technique Infrastructure
+                <span class="tech-icon">💻</span>
+            </h1>
+            <div class="subtitle">Solution Gestion Main d'Œuvre BTP - Djibouti</div>
+        </div>
+        
+        <form action="https://formspree.io/f/ton-form-id-ici" method="POST">
+            <!-- REMPLACE "ton-form-id-ici" par ton ID Formspree -->
+            
+            <!-- SECTION 1 - INFRASTRUCTURE SERVEUR -->
+            <div class="section">
+                <div class="section-title">🏢 Infrastructure Serveur</div>
+                
+                <div class="question">
+                    <label>Possédez-vous des serveurs en fonctionnement ? *</label>
+                    <select name="serveurs_existants" required>
+                        <option value="">Sélectionnez</option>
+                        <option value="oui">Oui</option>
+                        <option value="non">Non</option>
+                    </select>
+                </div>
+
+                <div class="question">
+                    <label>Nombre de serveurs physiques/virtuels</label>
+                    <input type="number" name="nombre_serveurs" min="0" placeholder="Ex: 2">
+                </div>
+
+                <div class="question">
+                    <label>Windows Server ?</label>
+                    <div class="checkbox-group">
+                        <div class="checkbox-item">
+                            <input type="checkbox" name="windows_version" value="2012">
+                            <label>2012</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" name="windows_version" value="2016">
+                            <label>2016</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" name="windows_version" value="2019">
+                            <label>2019</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" name="windows_version" value="2022">
+                            <label>2022</label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="question">
+                    <label>Mémoire RAM disponible (GB)</label>
+                    <input type="number" name="ram_disponible" min="0" placeholder="Ex: 16">
+                </div>
+
+                <div class="question">
+                    <label>Stockage libre total (GB)</label>
+                    <input type="number" name="stockage_libre" min="0" placeholder="Ex: 500">
+                </div>
+
+                <div class="question">
+                    <label>RAID configuré ?</label>
+                    <select name="raid_config">
+                        <option value="">Sélectionnez</option>
+                        <option value="oui">Oui</option>
+                        <option value="non">Non</option>
+                        <option value="ne_sait_pas">Ne sait pas</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- SECTION 2 - BASES DE DONNÉES -->
+            <div class="section">
+                <div class="section-title">💾 Bases de Données</div>
+                
+                <div class="question">
+                    <label>SQL Server installé ?</label>
+                    <select name="sql_server">
+                        <option value="">Sélectionnez</option>
+                        <option value="oui">Oui</option>
+                        <option value="non">Non</option>
+                    </select>
+                </div>
+
+                <div class="question">
+                    <label>Version SQL Server</label>
+                    <div class="checkbox-group">
+                        <div class="checkbox-item">
+                            <input type="checkbox" name="sql_version" value="2014">
+                            <label>2014</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" name="sql_version" value="2016">
+                            <label>2016</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" name="sql_version" value="2017">
+                            <label>2017</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" name="sql_version" value="2019">
+                            <label>2019</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" name="sql_version" value="2022">
+                            <label>2022</label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="question">
+                    <label>Édition SQL Server</label>
+                    <select name="sql_edition">
+                        <option value="">Sélectionnez</option>
+                        <option value="express">Express</option>
+                        <option value="standard">Standard</option>
+                        <option value="enterprise">Enterprise</option>
+                    </select>
+                </div>
+
+                <div class="question">
+                    <label>Sauvegardes automatiques ?</label>
+                    <select name="sauvegardes_auto">
+                        <option value="">Sélectionnez</option>
+                        <option value="oui">Oui</option>
+                        <option value="non">Non</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- SECTION 3 - RÉSEAU & CONNECTIVITÉ -->
+            <div class="section">
+                <div class="section-title">🌐 Réseau & Connectivité</div>
+                
+                <div class="question">
+                    <label>Nombre de sites géographiques à Djibouti</label>
+                    <input type="number" name="nombre_sites" min="1" placeholder="Ex: 3">
+                </div>
+
+                <div class="question">
+                    <label>Performance réseau principal</label>
+                    <select name="performance_reseau">
+                        <option value="">Sélectionnez</option>
+                        <option value="100mbps">100Mbps</option>
+                        <option value="1gbps">1Gbps</option>
+                        <option value="10gbps">10Gbps</option>
+                    </select>
+                </div>
+
+                <div class="question">
+                    <label>Wi-Fi disponible sur les chantiers ?</label>
+                    <select name="wifi_chantiers">
+                        <option value="">Sélectionnez</option>
+                        <option value="oui">Oui</option>
+                        <option value="non">Non</option>
+                        <option value="partiel">Partiellement</option>
+                    </select>
+                </div>
+
+                <div class="question">
+                    <label>Stabilité connexion internet</label>
+                    <select name="stabilite_internet">
+                        <option value="">Sélectionnez</option>
+                        <option value="excellente">Excellente</option>
+                        <option value="bonne">Bonne</option>
+                        <option value="instable">Instable</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- SECTION 4 - POSTES CLIENTS -->
+            <div class="section">
+                <div class="section-title">💻 Postes Clients</div>
+                
+                <div class="question">
+                    <label>Nombre total de postes informatiques</label>
+                    <input type="number" name="nombre_postes" min="0" placeholder="Ex: 50">
+                </div>
+
+                <div class="question">
+                    <label>Systèmes d'exploitation des postes</label>
+                    <div class="checkbox-group">
+                        <div class="checkbox-item">
+                            <input type="checkbox" name="os_postes" value="windows10">
+                            <label>Windows 10</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" name="os_postes" value="windows11">
+                            <label>Windows 11</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" name="os_postes" value="windows7">
+                            <label>Windows 7</label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="question">
+                    <label>Nombre d'utilisateurs simultanés prévus</label>
+                    <input type="number" name="utilisateurs_simultanes" min="1" placeholder="Ex: 20">
+                </div>
+            </div>
+
+            <!-- SECTION 5 - APPLICATIONS EXISTANTES -->
+            <div class="section">
+                <div class="section-title">📊 Applications Existantes</div>
+                
+                <div class="question">
+                    <label>Logiciel de paie actuel</label>
+                    <input type="text" name="logiciel_paie" placeholder="Ex: Sage Paie, Logiciel maison">
+                </div>
+
+                <div class="question">
+                    <label>Format des données employés existantes</label>
+                    <div class="checkbox-group">
+                        <div class="checkbox-item">
+                            <input type="checkbox" name="format_donnees" value="excel">
+                            <label>Excel</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" name="format_donnees" value="access">
+                            <label>Access</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" name="format_donnees" value="papier">
+                            <label>Papier</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" name="format_donnees" value="autre">
+                            <label>Autre</label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="question">
+                    <label>Volume de données à migrer (nombre d'employés)</label>
+                    <input type="number" name="employes_a_migrer" min="0" placeholder="Ex: 1000">
+                </div>
+            </div>
+
+            <!-- SECTION 6 - BESOINS FUTURS -->
+            <div class="section">
+                <div class="section-title">🔮 Besoins Futurs</div>
+                
+                <div class="question">
+                    <label>Croissance prévue dans 3 ans (nombre d'employés)</label>
+                    <input type="number" name="croissance_3ans" min="0" placeholder="Ex: 1500">
+                </div>
+
+                <div class="question">
+                    <label>Applications mobiles souhaitées ?</label>
+                    <select name="app_mobile_souhaitee">
+                        <option value="">Sélectionnez</option>
+                        <option value="oui">Oui</option>
+                        <option value="non">Non</option>
+                        <option value="plus_tard">Plus tard</option>
+                    </select>
+                </div>
+
+                <div class="question">
+                    <label>Contraintes techniques particulières</label>
+                    <textarea name="contraintes_techniques" rows="3" placeholder="Décrivez toute contrainte spécifique..."></textarea>
+                </div>
+            </div>
+
+            <!-- SECTION 7 - COORDONNÉES -->
+            <div class="section">
+                <div class="section-title">📞 Coordonnées</div>
+                
+                <div class="question">
+                    <label>Nom du responsable technique *</label>
+                    <input type="text" name="responsable_technique" required placeholder="Ex: M. Ahmed Hassan">
+                </div>
+
+                <div class="question">
+                    <label>Téléphone *</label>
+                    <input type="tel" name="telephone" required placeholder="Ex: +253 XX XX XX XX">
+                </div>
+
+                <div class="question">
+                    <label>Email *</label>
+                    <input type="email" name="email" required placeholder="Ex: contact@entreprise.dj">
+                </div>
+
+                <div class="question">
+                    <label>Nom de l'entreprise</label>
+                    <input type="text" name="nom_entreprise" placeholder="Ex: BTP Djibouti SARL">
+                </div>
+            </div>
+
+            <button type="submit" class="btn-submit">
+                <span style="font-size: 1.2em; margin-right: 8px;">🚀</span>
+                Envoyer l'audit technique
+            </button>
+        </form>
+    </div>
+
+    <script>
+        // Script pour améliorer l'expérience utilisateur
+        document.addEventListener('DOMContentLoaded', function() {
+            // Animation douce au scroll
+            const sections = document.querySelectorAll('.section');
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = '1';
+                        entry.target.style.transform = 'translateY(0)';
+                    }
+                });
+            }, { threshold: 0.1 });
+            
+            sections.forEach(section => {
+                section.style.opacity = '0';
+                section.style.transform = 'translateY(20px)';
+                section.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+                observer.observe(section);
+            });
+            
+            // Confirmation avant envoi
+            const form = document.querySelector('form');
+            form.addEventListener('submit', function(e) {
+                if(!confirm('Êtes-vous sûr de vouloir envoyer cet audit technique ?')) {
+                    e.preventDefault();
+                } else {
+                    // Animation de chargement
+                    const btn = document.querySelector('.btn-submit');
+                    btn.innerHTML = '<span class="loading-dots"><span></span><span></span><span></span></span> Envoi en cours...';
+                    btn.disabled = true;
+                }
+            });
+        });
+    </script>
+</body>
+</html>
